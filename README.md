@@ -33,7 +33,7 @@ En Linux o WSL, usa `python3.12 -m venv .venv` y `.venv/bin/python` para los tre
 2. En **Ajustes avanzados → Precios de los derivados**, cambia solo **Aceite de coco** a −25 %. La leche pasa a ser la recomendación. Selecciona **Aceite de coco** en **Sensibilidad al precio** y abre **Puntos de la curva**.
 3. Abre **Fichas ilustrativas · Ejemplo académico** para ver la evidencia pendiente del aceite y por qué la harina no entra en el ranking. Después, abre **Matriz BCG**: gráfico y tabla no cambian con el escenario.
 
-**Antes de presentar:** no dependas de **Restablecer valores** en vivo: el cálculo puede volver al caso base sin que el deslizador vuelva visualmente a 0 %. Abre otra sesión o vuelve a abrir la app. El ensayo en el entorno final con proyector está pendiente. Conserva el PDF local como respaldo explicativo.
+**Antes de presentar:** usa **Restablecer valores** para volver al escenario base y verifica el volumen y las variaciones. El ensayo en el entorno final con proyector está pendiente. Conserva el PDF local como respaldo explicativo.
 
 ## Supuestos del motor
 

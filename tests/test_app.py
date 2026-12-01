@@ -154,14 +154,31 @@ class TestApp(TestCase):
         self.assertIn(grafico, self.graficos(self.pestana("Matriz BCG")))
 
     def test_restablecer_recupera_controles_y_decision(self):
+        self.app.session_state["preferencia_ajena"] = "conservar"
+        precios = {slider.key: 5 for slider in self.app.sidebar.slider if slider.key.startswith("precio_")}
+        pesos_base = {"peso_margen": 50, "peso_demanda": 30, "peso_inversion": 20}
+        predeterminados = dict.fromkeys(("fresco", "costos", *precios), 0) | pesos_base
+        cambios = precios | {"precio_aceite": -25, "fresco": 5, "costos": 10} | dict.fromkeys(pesos_base, 0)
         self.app.number_input(key="volumen").set_value(8.0)
-        for clave, valor in {"precio_aceite": -25, "fresco": 5, "costos": 10, "peso_demanda": 80}.items():
+        for clave, valor in cambios.items():
             self.app.slider(key=clave).set_value(valor)
         self.ejecutar()
-        self.assertIn("Volumen: 8 t", self.texto(self.pestana("Simulador")))
+        self.assertTrue(self.app.sidebar.error)
+        self.assertFalse(self.pestana("Simulador").metric)
+
         next(boton for boton in self.app.sidebar.button if boton.label == "Restablecer valores").click()
         self.ejecutar()
+        self.assertFalse(self.app.sidebar.error)
+        self.assertEqual(self.app.session_state["preferencia_ajena"], "conservar")
         self.assertEqual(self.app.number_input(key="volumen").value, 10)
-        for clave, valor in {"precio_aceite": 0, "fresco": 0, "costos": 0, "peso_demanda": 30}.items():
+        for clave, valor in predeterminados.items():
             self.assertEqual(self.app.slider(key=clave).value, valor, clave)
-        self.assertIn("Aceite de coco", [titulo.value for titulo in self.pestana("Simulador").subheader])
+        simulador = self.pestana("Simulador")
+        self.assertIn("Aceite de coco", [titulo.value for titulo in simulador.subheader])
+        self.assertIn("Volumen: 10 t", self.texto(simulador))
+        self.assertEqual(self.metricas(simulador)["Derivado comparado"], "$ 1.300.000")
+        self.assertEqual(self.metricas(simulador)["Coco fresco"], "$ 500.000")
+
+        self.app.slider(key="precio_aceite").set_value(-25)
+        self.ejecutar()
+        self.assertIn("Leche de coco", [titulo.value for titulo in self.pestana("Simulador").subheader])
