@@ -1,6 +1,26 @@
 # Simulador de decisiones para la cooperativa de coco
 
-Proyecto académico USC. Compara la venta de coco fresco con la producción de cinco derivados a partir de precios, rendimientos y costos de ejemplo. El repositorio incluye el arranque de Streamlit y el motor de cálculo. Los controles interactivos y las capturas corresponden a fases posteriores.
+Proyecto académico USC. Compara la venta de coco fresco con la producción de cinco derivados a partir de precios, rendimientos y costos de ejemplo. El repositorio incluye el motor de cálculo y una interfaz interactiva en Streamlit. Las capturas corresponden a una fase posterior.
+
+## Fases
+
+- **Fase 1:** motor de cálculo (`motor/`) con márgenes, ranking multicriterio, recomendación y sensibilidad de precio.
+- **Fase 2:** interfaz interactiva (`ui/` y `app.py`).
+  - Barra lateral para ajustar el volumen de coco, la variación del precio fresco, la variación de costos, el precio de cada derivado y los pesos de decisión (margen, demanda e inversión baja), con un botón para restablecer los valores.
+  - Indicadores con la alternativa recomendada, su margen total, el margen del coco fresco y la mejora porcentual.
+  - Tabla comparativa de los cinco derivados ordenados por puntaje, con el coco fresco como línea base.
+  - Gráfico de margen por tonelada frente al coco fresco.
+  - Gráfico de sensibilidad del margen al precio de un derivado, con su precio de equilibrio.
+- **Fase 3:** capturas de la aplicación.
+
+## Estructura
+
+- `motor/`: modelos, márgenes, puntaje y simulación. No depende de Streamlit.
+- `ui/controles.py`: controles de la barra lateral; devuelve el escenario ajustado.
+- `ui/tablas.py`: formato de pesos colombianos y filas de la tabla comparativa.
+- `ui/graficos.py`: figuras de Plotly.
+- `datos/`: JSON editables con precios, costos y rendimientos.
+- `tests/`: pruebas del motor y del formato de la interfaz.
 
 ## Instalación en Windows
 
