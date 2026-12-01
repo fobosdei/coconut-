@@ -23,6 +23,7 @@ def escenario_desde_controles(referencia: Escenario) -> Escenario | None:
         st.rerun()
 
     with st.sidebar:
+        st.caption("Ajustes sobre el escenario de referencia.")
         volumen = st.number_input(
             "Volumen de coco (toneladas)",
             min_value=0.0,
@@ -41,20 +42,21 @@ def escenario_desde_controles(referencia: Escenario) -> Escenario | None:
             "Se aplica a cosecha, materia prima, proceso, empaque y logística.",
         )
 
+        st.subheader("Ajustes avanzados")
         with st.expander("Precios de los derivados"):
             variaciones_precios = {
                 derivado.id: _variacion(derivado.nombre, f"precio_{derivado.id}")
                 for derivado in referencia.derivados
             }
 
-        st.header("Pesos de decisión")
-        margen, demanda, inversion = (round(peso * 100) for peso in PESOS_PREDETERMINADOS)
-        pesos = (
-            st.slider("Margen", 0, 100, margen, key="peso_margen"),
-            st.slider("Demanda", 0, 100, demanda, key="peso_demanda"),
-            st.slider("Inversión baja", 0, 100, inversion, key="peso_inversion",
-                      help="Favorece los derivados que requieren menos inversión."),
-        )
+        with st.expander("Pesos de decisión"):
+            margen, demanda, inversion = (round(peso * 100) for peso in PESOS_PREDETERMINADOS)
+            pesos = (
+                st.slider("Margen", 0, 100, margen, key="peso_margen"),
+                st.slider("Demanda", 0, 100, demanda, key="peso_demanda"),
+                st.slider("Inversión baja", 0, 100, inversion, key="peso_inversion",
+                          help="Favorece los derivados que requieren menos inversión."),
+            )
         if not any(pesos):
             st.error("Aumenta al menos uno de los tres pesos de decisión.")
             return None

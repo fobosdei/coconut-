@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de presentación del MVP · Cooperativa de coco USC</title>
+  <style>
+    @page { size: A4; margin: 16mm 17mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #18313a; background: #fff;
+      font: 12pt/1.38 Arial, sans-serif;
+    }
+    .page + .page { break-before: page; }
+    .kicker {
+      display: flex; justify-content: space-between; gap: .6em; margin: 0 0 15pt;
+      border-top: 3pt solid #17646d; padding-top: 7pt;
+      color: #20565d; font-size: 10pt; font-weight: bold; letter-spacing: .065em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin: 0 0 7pt; }
+    h1, h2 { line-height: 1.08; }
+    h1 { font-size: 34pt; margin-bottom: 9pt; }
+    h2 { font-size: 27pt; margin-bottom: 12pt; }
+    h3, h2.step { font-size: 14pt; line-height: 1.2; margin: 14pt 0 5pt; }
+    h2, h3, caption { break-after: avoid; }
+    .lead { font-size: 15pt; line-height: 1.32; }
+    .time {
+      display: inline-block; padding: 2pt 6pt; margin-right: 4pt;
+      background: #ebf2f2; border: .7pt solid #9ebcbe;
+      color: #20565d; font-size: 10.5pt; white-space: nowrap;
+    }
+    .callout {
+      margin: 10pt 0; padding: 8pt 11pt; border-left: 3pt solid #17646d;
+      background: #eef5f5; break-inside: avoid;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7pt;
+      margin: 9pt 0; break-inside: avoid;
+    }
+    .metrics > div { border: 1pt solid #9ebcbe; padding: 7pt 9pt; }
+    .metrics dt { font-size: 10.5pt; }
+    .metrics dd { margin: 2pt 0 0; font-size: 16pt; font-weight: bold; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 11pt; break-inside: avoid; }
+    caption { text-align: left; font-weight: bold; padding-bottom: 4pt; }
+    th, td { text-align: left; padding: 5pt 8pt; border-bottom: .7pt solid #a8bdc0; }
+    thead th { background: #eef5f5; border-top: 1pt solid #9ebcbe; }
+    .num { text-align: right; white-space: nowrap; }
+    ul { margin: 4pt 0 9pt; padding-left: 17pt; }
+    li { margin-bottom: 5pt; }
+    .nowrap { white-space: nowrap; }
+    @media screen {
+      main { max-width: 210mm; margin: auto; }
+      .page { padding: 16mm 17mm; }
+      .page + .page { border-top: 1px solid #a8bdc0; }
+    }
+    @media print {
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page" aria-labelledby="titulo">
+    <p class="kicker"><span>Proyecto académico · USC</span><span>01 / 03</span></p>
+    <h1 id="titulo">Guía de presentación del MVP</h1>
+    <p class="lead"><strong>Cooperativa de coco</strong> · ¿Vender la cosecha en fresco o transformarla en un derivado?</p>
+    <p>El simulador compara el fresco con cinco derivados bajo los mismos supuestos. Hace visible cuánto cambia el margen, por qué se recomienda una opción y cuándo un cambio de precio cambia la decisión.</p>
+
+    <h2 class="step"><span class="time">0:00–1:20</span> Abrir y mostrar la decisión base</h2>
+    <p>Abre una <strong>sesión nueva del navegador</strong>. En <strong>Simulador</strong>, comprueba <strong>Volumen de coco (toneladas)</strong> en 10 y las variaciones en 0 %. Conserva los pesos 50/30/20. Muestra el encabezado de decisión: recomienda <strong>Aceite de coco</strong>.</p>
+    <dl class="metrics" aria-label="Márgenes del caso base">
+      <div><dt>Aceite · COP/t</dt><dd>$ 1.300.000</dd></div>
+      <div><dt>Coco fresco · COP/t</dt><dd>$ 500.000</dd></div>
+      <div><dt>Diferencia · COP/t</dt><dd>+$ 800.000</dd></div>
+    </dl>
+    <p>A 10 t, son <strong>$ 13 millones frente a $ 5 millones COP</strong> de margen total: <strong>+160 %</strong>. En <strong>Comparación de alternativas</strong>, señala la línea del fresco y las barras rayadas de los derivados no elegibles.</p>
+
+    <h2 class="step"><span class="time">1:20–2:50</span> Cambiar una sola variable</h2>
+    <p>En la barra lateral, abre <strong>Ajustes avanzados → Precios de los derivados</strong>. Ajusta solo <strong>Aceite de coco</strong> a <strong>−25 %</strong>. A $ 16.500 COP/L, el aceite baja a <span class="nowrap">$ 475.000 COP/t</span>, por debajo del fresco ($ 500.000 COP/t). Ahora se recomienda <strong>Leche de coco</strong>: <span class="nowrap">$ 925.000 COP/t</span>.</p>
+    <p>En <strong>Sensibilidad al precio</strong>, selecciona <strong>Aceite de coco</strong> en <strong>Derivado</strong>. Compara el precio de referencia (<span class="nowrap">$ 22.000 COP/L</span>) con el evaluado y el <strong>Umbral aprox. vs. fresco</strong> (<span class="nowrap">$ 16.666,67 COP/L</span>). Abre <strong>Puntos de la curva</strong>: el 0 % corresponde al precio evaluado de <span class="nowrap">$ 16.500 COP/L</span>, no al precio original.</p>
+    <div class="callout">
+      <p><strong>Qué explica el cambio:</strong> el modelo elige el primer derivado del ranking con margen no negativo y estrictamente mayor al del fresco. Empatar con el fresco no basta. El umbral es de comparación, no de rentabilidad.</p>
+    </div>
+  </section>
+
+  <section class="page" aria-labelledby="evidencia">
+    <p class="kicker"><span>Guion · 5 minutos en total</span><span>02 / 03</span></p>
+    <h2 id="evidencia">Del escenario a la decisión</h2>
+    <h3><span class="time">2:50–3:35</span> Distinguir supuestos de evidencia</h3>
+    <p>Abre <strong>Fichas ilustrativas · Ejemplo académico</strong>. Para el aceite, hay que medir la humedad del lote (% m/m) y contrastarla con el límite de la ficha técnica del comprador. Faltan esa ficha y un informe de laboratorio trazable al lote: la comparabilidad no está establecida.</p>
+    <p>La <strong>harina de coco</strong> es una hipótesis fuera del escenario y del ranking. Antes de modelarla hacen falta rendimiento vendible, precio por kg, costo por tonelada de coco de entrada y evidencia del requisito de calidad del comprador.</p>
+
+    <h3><span class="time">3:35–4:35</span> Leer la matriz BCG por separado</h3>
+    <p>Abre <strong>Matriz BCG</strong>. Muestra el gráfico, <strong>Datos por categoría</strong> y <strong>Cómo leer la matriz · Alcance, ejes y ventas</strong>. Son ventas sintéticas de dos años comparables en un mismo canal y región ficticios.</p>
+    <ul>
+      <li><strong>Cuota relativa (X):</strong> ventas propias ÷ ventas del mayor competidor externo (Año 2).</li>
+      <li><strong>Crecimiento (Y):</strong> (total del mercado actual − total previo) ÷ total previo, como porcentaje.</li>
+    </ul>
+    <table>
+      <caption>Cortes ilustrativos: cuota alta ≥ 1× y crecimiento alto ≥ 10 %</caption>
+      <thead>
+        <tr><th scope="col">Categoría</th><th scope="col" class="num">Cuota</th><th scope="col" class="num">Crecimiento</th><th scope="col">Cuadrante</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Aceite</th><td class="num">1,50×</td><td class="num">18,8 %</td><td>Estrella</td></tr>
+        <tr><th scope="row">Leche</th><td class="num">1,25×</td><td class="num">5,0 %</td><td>Vaca lechera</td></tr>
+        <tr><th scope="row">Agua</th><td class="num">0,45×</td><td class="num">20,0 %</td><td>Interrogante</td></tr>
+        <tr><th scope="row">Coco rallado</th><td class="num">0,33×</td><td class="num">−5,0 %</td><td>Perro</td></tr>
+      </tbody>
+    </table>
+    <p>La BCG enseña una lectura estratégica; no usa margen, demanda ni datos reales de mercado. El aceite permanece como Estrella aunque la leche pase a ser la recomendación económica.</p>
+
+    <h3><span class="time">4:35–5:00</span> Cerrar con el uso correcto</h3>
+    <p>La simulación compara, la evidencia permite validar supuestos y la BCG ilustra una herramienta estratégica. Ninguna de las tres demuestra por sí sola una oportunidad comercial.</p>
+  </section>
+
+  <section class="page" aria-labelledby="ensayo">
+    <p class="kicker"><span>Preparación · Límites y próximos pasos</span><span>03 / 03</span></p>
+    <h2 id="ensayo">Antes del ensayo final</h2>
+    <h3>Lista de verificación</h3>
+    <ul>
+      <li><strong>Recalcular con los JSON de ejemplo.</strong> En sesión nueva, verifica 10 t, variaciones en 0 % y aceite recomendado. Luego prueba solo aceite a −25 %, comprueba leche recomendada y revisa el punto 0 % de la curva del aceite.</li>
+      <li><strong>No depender de «Restablecer valores» en vivo.</strong> Puede recuperar el cálculo base sin devolver el deslizador a su posición visible inicial. Abre una sesión nueva del navegador o vuelve a abrir la app; comprueba de nuevo volumen y variaciones.</li>
+      <li><strong>Usar el escenario conocido.</strong> Algunos rendimientos decimales pueden romper un empate estricto por precisión numérica. No afecta los dos casos verificados con los datos de ejemplo.</li>
+      <li><strong>Pendiente:</strong> ensayar manualmente en el entorno final con el proyector. Revisar zoom, lectura de tablas, acceso a los desplegables y tiempo. Tener este PDF abierto localmente como respaldo explicativo para acompañar la demo.</li>
+    </ul>
+
+    <h3>Límites que conviene declarar</h3>
+    <p>Cada alternativa usa todo el coco: no se combinan productos. Se supone que se vende toda la producción; la demanda solo afecta el puntaje. La inversión es cualitativa: el MVP no calcula cuánto cuesta montar la planta ni su recuperación. No hay validación real de precios, costos, rendimientos, demanda o calidad.</p>
+
+    <h3>Arquitectura Empresarial: quién aporta qué</h3>
+    <table aria-label="Responsables y evidencia para decidir un piloto">
+      <thead><tr><th scope="col">Responsable</th><th scope="col">Aporte a la decisión</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Comercial</th><td>Validar precio y canal con compradores.</td></tr>
+        <tr><th scope="row">Producción</th><td>Validar calidad, rendimiento vendible y costos con un lote de prueba.</td></tr>
+        <tr><th scope="row">Comité</th><td>Decidir si conviene un piloto según la evidencia y el presupuesto.</td></tr>
+      </tbody>
+    </table>
+    <p>El <strong>motor</strong> aplica reglas comunes; la <strong>interfaz</strong> las hace visibles; las <strong>pruebas</strong> comprueban casos del modelo y de la app sin navegador. No sustituyen mediciones de un lote ni el ensayo con proyector.</p>
+    <div class="callout">
+      <p><strong>Siguiente paso:</strong> conseguir cotizaciones y una ficha técnica, medir un lote pequeño, actualizar el escenario con esos datos y llevar al comité los resultados y sus riesgos antes de aprobar un piloto comercial.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
