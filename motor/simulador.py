@@ -18,16 +18,27 @@ class Resultado:
         return next((posicion for posicion in self.ranking if posicion.recomendable), None)
 
     @property
+    def fresco_recomendado(self) -> bool:
+        return self.recomendado is None and self.fresco.por_tonelada >= 0
+
+    @property
     def recomendacion(self) -> str:
         recomendado = self.recomendado
-        return recomendado.derivado.nombre if recomendado else "Vender coco fresco"
+        if recomendado is not None:
+            return recomendado.derivado.nombre
+        if self.fresco_recomendado:
+            return "Vender coco fresco"
+        return "Sin opción con margen no negativo"
+
+    def diferencia_frente_al_fresco(self, posicion: Posicion) -> float:
+        return posicion.margen.por_tonelada - self.fresco.por_tonelada
 
     @property
     def mejora_porcentual(self) -> float | None:
         recomendado = self.recomendado
         if recomendado is None or self.fresco.por_tonelada <= 0:
             return None
-        return (recomendado.margen.por_tonelada - self.fresco.por_tonelada) / self.fresco.por_tonelada * 100
+        return self.diferencia_frente_al_fresco(recomendado) / self.fresco.por_tonelada * 100
 
 
 @dataclass(frozen=True)
