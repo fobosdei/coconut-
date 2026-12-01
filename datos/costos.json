@@ -1,0 +1,12 @@
+{
+  "nota": "Costos académicos editables en COP por tonelada de coco.",
+  "costo_cosecha": 900000,
+  "costo_coco_tonelada": 900000,
+  "derivados": {
+    "aceite": {"proceso": 650000, "empaque": 270000, "logistica": 180000},
+    "agua": {"proceso": 430000, "empaque": 380000, "logistica": 220000},
+    "leche": {"proceso": 550000, "empaque": 330000, "logistica": 170000},
+    "rallado": {"proceso": 450000, "empaque": 190000, "logistica": 130000},
+    "carbon": {"proceso": 400000, "empaque": 85000, "logistica": 100000}
+  }
+}

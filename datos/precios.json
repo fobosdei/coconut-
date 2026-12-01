@@ -1,0 +1,12 @@
+{
+  "nota": "Precios y demanda académicos editables. Coco fresco en COP por tonelada, derivados en COP por L o kg, demanda entre 0 y 1.",
+  "precio_coco_fresco": 1400000,
+  "volumen_toneladas": 10,
+  "derivados": {
+    "aceite": {"precio_unitario": 22000, "demanda": 0.80},
+    "agua": {"precio_unitario": 6500, "demanda": 0.90},
+    "leche": {"precio_unitario": 11500, "demanda": 0.72},
+    "rallado": {"precio_unitario": 17500, "demanda": 0.70},
+    "carbon": {"precio_unitario": 15500, "demanda": 0.55}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "nota": "Datos académicos editables. El rendimiento se expresa en unidades vendibles por kg de coco. Multiplicar por 1.000 para obtener unidades por tonelada.",
+  "derivados": [
+    {"id": "aceite", "nombre": "Aceite de coco", "rendimiento": 0.15, "unidad": "L", "inversion": "alta"},
+    {"id": "agua", "nombre": "Agua de coco envasada", "rendimiento": 0.30, "unidad": "L", "inversion": "media"},
+    {"id": "leche", "nombre": "Leche de coco", "rendimiento": 0.25, "unidad": "L", "inversion": "media"},
+    {"id": "rallado", "nombre": "Coco rallado deshidratado", "rendimiento": 0.12, "unidad": "kg", "inversion": "baja"},
+    {"id": "carbon", "nombre": "Carbón activado de cáscara", "rendimiento": 0.08, "unidad": "kg", "inversion": "baja"}
+  ]
+}
