@@ -302,7 +302,7 @@ docs/                   Guía de presentación en PDF y fuente HTML imprimible
   - Volumen de coco en toneladas.
   - Variación del precio del coco fresco y de los costos, de −50 % a +50 % en pasos de 5 %.
   - **Ajustes avanzados:** desplegables **Precios de los derivados** y **Pesos de decisión** (margen, demanda e inversión baja, de 0 a 100).
-  - **Restablecer valores:** borra el estado de la sesión y reejecuta la app; hay una incidencia visual del deslizador (sección 11).
+  - **Restablecer valores:** recupera el volumen de referencia, las variaciones en 0 % y los pesos 50/30/20 sin borrar el resto del estado de sesión. Se verificó en Chrome local que el deslizador de aceite y la decisión vuelven al caso base.
 - **Recomendación:** márgenes comparados por tonelada, diferencia y volumen, con motivo de la decisión, totales y mejora porcentual cuando se define.
 - **Comparación de alternativas:** gráfico de márgenes con línea del fresco y barras rayadas para los no elegibles; **Detalle por alternativa** ordenado por puntaje, con elegibilidad y recomendación separadas.
 - **Sensibilidad al precio:** selector **Derivado**, precios unitarios de referencia y evaluado, umbral frente al fresco, gráfico y desplegable **Puntos de la curva**.
@@ -365,7 +365,6 @@ En términos de Arquitectura Empresarial, el motor, la interfaz y las pruebas ap
 - **`requirements.txt` sin versiones fijas:** una versión futura de Streamlit o Plotly puede romper la app.
 - **Dependencias sin uso:** `streamlit-option-menu` no se importa en ningún archivo; `pandas` tampoco se importa directamente.
 - **Caché de datos:** si se edita un JSON con la app abierta, hay que reiniciarla para ver el cambio.
-- **Restablecimiento visual:** el cálculo puede volver al caso base sin que el deslizador vuelva visualmente a su posición inicial. Para el recorrido en vivo, iniciar una sesión nueva del navegador o volver a abrir la app, sin depender del botón.
 - **Empates con rendimientos decimales:** `rendimiento * 1000` se calcula como `float` antes de la conversión a `Decimal`. Residuos de representación pueden romper un empate estricto; no afectan el caso base ni el recorrido de aceite a −25 % verificados con la muestra local.
 - **Cobertura visual pendiente:** AppTest no sustituye un ensayo de gráficos y controles renderizados en el entorno de presentación.
 - **Historial de git heredado:** debajo del primer commit del proyecto hay commits de otro repositorio sin relación con el simulador.
