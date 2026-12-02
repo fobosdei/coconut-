@@ -18,7 +18,7 @@ CONFIG_GRAFICO = {"displayModeBar": False}
 def _estilo(figura: go.Figure, *, altura: int) -> go.Figure:
     figura.update_layout(
         template="plotly_white",
-        font={"family": "system-ui, sans-serif", "size": 12, "color": TINTA},
+        font={"family": "Inter, system-ui, sans-serif", "size": 12, "color": TINTA},
         separators=",.",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",

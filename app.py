@@ -4,11 +4,13 @@ from motor.modelos import Escenario
 from motor.simulador import Resultado, evaluar, precio_equilibrio, sensibilidad
 from ui.bcg import mostrar_bcg
 from ui.controles import escenario_desde_controles
+from ui.estilo import aplicar_estilo
 from ui.graficos import CONFIG_GRAFICO, figura_margenes, figura_sensibilidad
 from ui.tablas import filas_comparativas, formato_cop, formato_pct
 
 st.set_page_config(page_title="Simulador de coco · USC", page_icon="🥥", layout="wide")
-st.caption("Proyecto académico · USC")
+aplicar_estilo()
+st.markdown('<div class="franja-superior"></div>', unsafe_allow_html=True)
 st.title("Cooperativa de coco")
 st.write("Simulador de decisiones: vender coco fresco o transformarlo en un derivado.")
 

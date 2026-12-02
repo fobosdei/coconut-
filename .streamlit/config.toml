@@ -1,17 +1,17 @@
 [theme]
 base = "light"
 primaryColor = "#17646D"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0F5F5"
+backgroundColor = "#F1F6F6"
+secondaryBackgroundColor = "#FFFFFF"
 textColor = "#18313A"
-borderColor = "#CDDADC"
+borderColor = "#D8E3E4"
 dataframeHeaderBackgroundColor = "#F0F5F5"
-baseRadius = "0.5rem"
-metricValueFontSize = "1.5rem"
+baseRadius = "0.75rem"
+metricValueFontSize = "1.45rem"
 font = "sans serif"
 showWidgetBorder = true
-paddingTop = "1.5rem"
+paddingTop = "1.2rem"
 
 [theme.sidebar]
-backgroundColor = "#F0F5F5"
+backgroundColor = "#F1F6F6"
 secondaryBackgroundColor = "#FFFFFF"
